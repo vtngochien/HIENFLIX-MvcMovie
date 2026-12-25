@@ -1,0 +1,60 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #e50914;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+/* ===== HIENFLIX DARK MODE GLOBAL ===== */
+body {
+    background-color: #141414 !important;
+    color: #f1f1f1 !important;
+}
+
+.form-control, .form-select {
+    background-color: #222 !important;
+    color: #fff !important;
+    border-color: #444 !important;
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: #2a2a2a !important;
+    color: #fff !important;
+    border-color: #e50914 !important;
+    box-shadow: 0 0 0 0.2rem rgba(229, 9, 20, 0.25) !important;
+}
+
+.form-control::placeholder {
+    color: #888 !important;
+}
+
+.table {
+    color: #f1f1f1 !important;
+    --bs-table-bg: #181818;
+    --bs-table-border-color: #333;
+}
+
+.table thead th {
+    color: #e50914 !important;
+    border-bottom: 2px solid #333 !important;
+}
+
+hr {
+    border-color: #444 !important;
+}

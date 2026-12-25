@@ -1,0 +1,7 @@
+﻿bin/
+obj/
+publish/
+publish_net8/
+publish_sc/
+*.zip
+.vs/
