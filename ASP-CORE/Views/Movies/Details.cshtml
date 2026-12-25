@@ -1,0 +1,106 @@
+@model _88231020183_VoThiNgocHien.Models.Movie
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<style>
+    .detail-container {
+        background-color: #181818;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.8);
+    }
+
+    .detail-poster {
+        width: 100%;
+        height: 100%;
+        min-height: 380px;
+        max-height: 520px;
+        object-fit: cover;
+        display: block;
+    }
+
+    .detail-price {
+        color: #46d369;
+        font-size: 1.5rem;
+        font-weight: 700;
+    }
+
+    .btn-netflix {
+        background-color: #e50914;
+        border: none;
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .btn-netflix:hover {
+        background-color: #f40612;
+        color: #fff;
+    }
+</style>
+
+<div class="mb-3">
+    <a asp-action="Index" class="btn btn-outline-light btn-sm">
+        ← Quay lại danh sách
+    </a>
+</div>
+
+<div class="detail-container mb-5">
+    <div class="row g-0">
+        <!-- Cột poster bên trái -->
+        <div class="col-md-5 bg-black">
+            @if (!string.IsNullOrEmpty(Model.PicturePath))
+            {
+                <img src="@Model.PicturePath" alt="@Model.Title" class="detail-poster" />
+            }
+            else
+            {
+                <div class="d-flex align-items-center justify-content-center text-secondary" style="min-height: 380px;">
+                    Chưa có poster
+                </div>
+            }
+        </div>
+
+        <!-- Cột thông tin bên phải -->
+        <div class="col-md-7 p-4 p-lg-5 d-flex flex-column justify-content-between">
+            <div>
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                    <span class="badge bg-danger px-3 py-2">
+                        @(Model.GenreObj?.Name ?? Model.Genre)
+                    </span>
+                    <span class="badge bg-dark border border-warning text-warning px-3 py-2">
+                        ★ @Model.Rated / 5
+                    </span>
+                    <span class="badge bg-secondary bg-opacity-25 text-light px-3 py-2">
+                        📅 @Model.ReleaseDate.ToString("dd/MM/yyyy")
+                    </span>
+                </div>
+
+                <h1 class="fw-bold text-white mb-3">@Model.Title</h1>
+
+                <h6 class="text-uppercase text-secondary fw-semibold mb-2">Tóm tắt nội dung</h6>
+                <p class="text-light text-opacity-75 mb-4" style="line-height: 1.7;">
+                    @Model.Summary
+                </p>
+
+                <div class="mb-4">
+                    <span class="text-secondary small d-block">Giá vé</span>
+                    <span class="detail-price">@Model.Price.ToString("N0") đ</span>
+                </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-3 pt-3 border-top border-secondary border-opacity-25">
+                <a asp-action="Edit" asp-route-id="@Model.ID" class="btn btn-netflix px-4">
+                    Chỉnh sửa phim
+                </a>
+                <a asp-action="Delete" asp-route-id="@Model.ID" class="btn btn-outline-danger px-4">
+                    Xóa phim
+                </a>
+                <a asp-action="Index" class="btn btn-outline-light px-4">
+                    Danh sách phim
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

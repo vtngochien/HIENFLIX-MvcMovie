@@ -1,0 +1,75 @@
+@model IEnumerable<_88231020183_VoThiNgocHien.Models.Movie>
+
+@{
+    ViewData["Title"] = "Danh sách phim - HIENFLIX";
+    var currentSearch = ViewData["CurrentSearch"] as string;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold text-white">🎬 Danh sách phim HIENFLIX</h2>
+    <a asp-action="Create" class="btn btn-danger">+ Thêm phim mới</a>
+</div>
+
+<form asp-action="Index" method="get" class="row g-2 mb-4">
+    <div class="col-md-5">
+        <input type="text" name="searchString" value="@currentSearch" class="form-control bg-dark text-white border-secondary" placeholder="Tìm theo tên hoặc nội dung phim..." />
+    </div>
+    <div class="col-md-4">
+        <select name="genreId" class="form-select bg-dark text-white border-secondary" asp-items="ViewBag.Genres">
+            <option value="">-- Tất cả thể loại --</option>
+        </select>
+    </div>
+    <div class="col-md-3 d-flex gap-2">
+        <button type="submit" class="btn btn-outline-light w-100">Lọc phim</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Xóa lọc</a>
+    </div>
+</form>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-secondary text-center">Không tìm thấy bộ phim nào phù hợp.</div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col">
+                <div class="card h-100 bg-dark text-white border-secondary shadow-sm">
+                    <img src="@(string.IsNullOrEmpty(item.PicturePath) ? "/images/no-image.jpg" : item.PicturePath)"
+                         class="card-img-top"
+                         alt="@item.Title"
+                         style="height: 280px; object-fit: cover;" />
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title fw-bold text-danger">@item.Title</h5>
+                        <p class="card-text small text-secondary mb-1">
+                            <b>Thể loại:</b> @(item.GenreObj?.Name ?? "Chưa phân loại")
+                        </p>
+                        <p class="card-text small text-secondary mb-1">
+                            <b>Ngày phát hành:</b> @item.ReleaseDate.ToString("dd/MM/yyyy")
+                        </p>
+                        <p class="card-text small text-secondary mb-1">
+                            <b>Xếp hạng:</b> ⭐ @item.Rated / 5
+                        </p>
+                        <p class="card-text fw-bold text-warning mb-2">
+                            @item.Price.ToString("N0") đ
+                        </p>
+                        <p class="card-text small text-light flex-grow-1">
+                            @(item.Summary != null && item.Summary.Length > 100
+                                ? item.Summary.Substring(0, 100) + "..."
+                                : item.Summary)
+                        </p>
+                    </div>
+                    <div class="card-footer bg-transparent border-secondary d-flex justify-content-between align-items-center gap-1">
+                        <a class="btn btn-danger btn-sm fw-bold" asp-action="AddToCart" asp-route-id="@item.ID">🛒 Mua</a>
+                        <div>
+                            <a class="btn btn-outline-info btn-sm" asp-action="Details" asp-route-id="@item.ID">Xem</a>
+                            <a class="btn btn-outline-warning btn-sm" asp-action="Edit" asp-route-id="@item.ID">Sửa</a>
+                            <a class="btn btn-outline-secondary btn-sm" asp-action="Delete" asp-route-id="@item.ID">Xóa</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

@@ -1,0 +1,10 @@
+@model _88231020183_VoThiNgocHien.Models.HoaDon
+
+<div class="navbar-text ms-3 d-flex align-items-center">
+    <span class="me-2">
+        <b>Giỏ hàng:</b>
+        @Model.ChiTietHoaDons.Sum(x => x.SoLuong) sp,
+        @Model.TongTien.ToString("N0") đ
+    </span>
+    <a class="btn btn-outline-light btn-sm" asp-controller="Movies" asp-action="Checkout">Checkout</a>
+</div>
